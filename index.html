@@ -1,67 +1,173 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ocean Air Window Cleaning LLC — Professional Window Cleaning</title>
+  <meta name="description" content="Expert window cleaning services in San Diego. Residential, commercial, and high‑rise cleaning with streak‑free results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+    :root{
+      --bg: #f0f8ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0ea5e9; /* ocean blue */
+      --accent-2: #38bdf8; /* light blue */
+      --ring: rgba(14,165,233,.35);
+      --maxw: 1200px;
+      --radius: 18px;
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
     }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
-    }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    h1, h2 {
-      color: #003366;
-    }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
-    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif; background:var(--bg); color:var(--text)}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; padding:14px 18px; border-radius:14px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; font-weight:700; box-shadow:var(--shadow); border:none; cursor:pointer}
+    .btn.ghost{background:transparent; color:var(--accent); border:2px solid var(--accent)}
+    .tag{display:inline-flex; align-items:center; gap:.5rem; padding:6px 12px; border-radius:999px; background:rgba(14,165,233,.08); color:var(--accent); font-weight:700; border:1px solid rgba(14,165,233,.25)}
+    .card{background:var(--card); border:1px solid rgba(0,0,0,.06); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .grid{display:grid; gap:18px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width: 960px){.grid-3{grid-template-columns:1fr 1fr}} 
+    @media (max-width: 680px){.grid-3,.grid-2{grid-template-columns:1fr}}
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.4) blur(10px); background:rgba(255,255,255,.85); border-bottom:1px solid rgba(0,0,0,.06)}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; align-items:center; gap:.75rem; font-weight:900; letter-spacing:.6px; color:var(--accent)}
+    .logo{width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:grid; place-items:center; font-size:1.2rem; color:white; box-shadow:0 6px 18px var(--ring)}
+    .hero{padding:90px 0 40px; text-align:center}
+    .hero h1{font-size:clamp(2rem,4vw,3.5rem); margin:18px 0}
+    .hero p{color:var(--muted); font-size:1.1rem; max-width:700px; margin:0 auto}
+    .hero-cta{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:18px}
+    section{padding:64px 0}
+    section .head{text-align:center; margin-bottom:22px}
+    section h2{font-size:clamp(1.5rem,2.5vw,2rem); margin:0}
+    .muted{color:var(--muted)}
+    .card.pad{padding:22px}
+    .gallery{display:grid; gap:14px; grid-template-columns:repeat(4,minmax(0,1fr))}
+    .gallery .item{border-radius:16px; overflow:hidden; border:1px solid rgba(0,0,0,.08)}
+    @media (max-width:1024px){.gallery{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    form{display:grid; gap:12px}
+    input,textarea{width:100%; padding:14px 16px; border-radius:12px; border:1px solid rgba(0,0,0,.12); background:#f9fafb; color:var(--text)}
+    input:focus,textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 6px var(--ring)}
+    footer{padding:32px 0; border-top:1px solid rgba(0,0,0,.06); color:var(--muted); text-align:center}
+    .reveal{opacity:0; transform:translateY(18px); transition:all .6s ease}
+    .reveal.show{opacity:1; transform:none}
   </style>
 </head>
 <body>
   <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="logo">🪟</span>
+        <span>Ocean Air Window Cleaning LLC</span>
+      </a>
+      <nav>
+        <ul style="display:flex; list-style:none; gap:22px; margin:0; padding:0">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Gallery</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <section class="hero container">
+    <span class="tag">Streak‑Free Shine • San Diego</span>
+    <h1>Crystal‑clear windows for homes & businesses.</h1>
+    <p>Professional window cleaning services in San Diego — enhancing your view and brightening your space with spotless results.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#contact">Get a Free Quote</a>
+      <a class="btn ghost" href="tel:+18382682908">Call +1 838 268 2908</a>
+    </div>
+  </section>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
+  <section id="services">
+    <div class="container">
+      <div class="head">
+        <h2>Our Services</h2>
+        <p class="muted">Tailored cleaning for every window type.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card pad reveal"><h3>Residential</h3><p class="muted">Inside & outside cleaning, frames, screens, and tracks.</p></div>
+        <div class="card pad reveal"><h3>Commercial</h3><p class="muted">Storefronts, offices, and high‑traffic glass maintenance.</p></div>
+        <div class="card pad reveal"><h3>High‑Rise</h3><p class="muted">Rope access & lift work for tall buildings with safety compliance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <div class="head">
+        <h2>Gallery</h2>
+        <p class="muted">Some of our recent work.</p>
+      </div>
+      <div class="gallery reveal">
+        <div class="item"><img src="https://cdn.businessinsider.es/sites/navi.axelspringer.es/public/media/image/2020/08/limpiar-aire-acondicionado-2028381.jpg?tf=3840x" alt="Cleaning work"/></div>
+        <div class="item"><img src="https://img.joomcdn.net/b4b4d19aa1716cf66275b9342d2d69a1ac092190_original.jpeg" alt="Equipment"/></div>
+        <div class="item"><img src="https://avatars.mds.yandex.net/i?id=d1746ed13e4936d2eb8765cabfc05e2112217c73-4080640-images-thumbs&n=13" alt="Window washing"/></div>
+        <div class="item"><img src="https://avatars.mds.yandex.net/get-mpic/4705079/img_id8632731863408866114.jpeg/orig" alt="High rise work"/></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="head">
+        <h2>About Us</h2>
+        <p class="muted">Your local window cleaning experts.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card pad reveal"><h3>Mission</h3><p class="muted">Delivering sparkling windows with friendly, reliable service every time.</p></div>
+        <div class="card pad reveal"><h3>Service Area</h3><p class="muted">Serving San Diego and surrounding areas with flexible scheduling.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="head">
+        <h2>Contact</h2>
+        <p class="muted">Book your window cleaning today.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card pad reveal">
+          <p><strong>Company:</strong> Ocean Air Window Cleaning LLC<br>
+          <strong>Address:</strong> Vereda Luz Del Sol, San Diego, United States<br>
+          <strong>Phone:</strong> <a href="tel:+18382682908">+1 838 268 2908</a><br>
+          <strong>Email:</strong> <a href="mailto:contact@oawindow.shop">contact@oawindow.shop</a></p>
+        </div>
+        <div class="card pad reveal">
+          <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you shortly.');">
+            <input aria-label="Your name" required placeholder="Your name" />
+            <input aria-label="Email" type="email" required placeholder="Email" />
+            <textarea rows="5" aria-label="Message" required placeholder="Tell us about your cleaning needs..."></textarea>
+            <button class="btn" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    <div class="container">
+      <p>© <span id="year"></span> Ocean Air Window Cleaning LLC. All rights reserved.</p>
+    </div>
   </footer>
+
+  <script>
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('show'); });
+    }, {threshold:.14});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
